@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keltoum Chaouche — Data Scientist Senior</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0D0D0D;
+    --paper: #F7F4EE;
+    --accent: #1A3A5C;
+    --gold: #B8860B;
+    --teal: #0A7E8C;
+    --muted: #6B6860;
+    --rule: rgba(13,13,13,0.12);
+    --card-bg: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(247,244,238,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 6rem 6rem;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 42ch;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    border-left: 2px solid var(--gold);
+    padding-left: 1.25rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: #0f2744; transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+  /* ── HERO RIGHT PANEL ── */
+  .hero-right {
+    background: var(--accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+    top: -200px; right: -200px;
+  }
+
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+    bottom: -100px; left: -100px;
+  }
+
+  .domains-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    width: 100%;
+    max-width: 380px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .domain-cell {
+    background: rgba(255,255,255,0.04);
+    padding: 1.75rem 1.5rem;
+    transition: background 0.3s;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .domain-cell:hover { background: rgba(255,255,255,0.09); }
+
+  .domain-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  .domain-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .domain-label {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.9);
+    font-weight: 300;
+    line-height: 1.3;
+  }
+
+  .hero-phd {
+    margin-top: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    letter-spacing: 0.03em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── SECTION STRUCTURE ── */
+  section {
+    padding: 7rem 6rem;
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--teal);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .section-title strong {
+    font-weight: 600;
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 0 6rem;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    background: var(--card-bg);
+    padding: 7rem 6rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--rule);
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .service-card:hover { background: #FAFAF8; }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    display: none;
+  }
+
+  .service-illustration {
+    width: 100%;
+    height: 140px;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(26,58,92,0.04), rgba(10,126,140,0.06));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-illustration svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+
+  .service-subtitle {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .service-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .service-features li {
+    font-size: 0.85rem;
+    color: var(--ink);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .service-features li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 0.75rem;
+  }
+
+  .service-refs {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  .service-refs strong {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ── TECH STACK ── */
+  #competences { background: var(--paper); }
+
+  .tech-categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .tech-category {
+    position: relative;
+  }
+
+  .tech-cat-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tech-tag {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .tech-tag:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .tech-tag.highlight {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  /* ── SECTEURS ── */
+  #secteurs {
+    background: var(--ink);
+    color: white;
+  }
+
+  #secteurs .section-title { color: var(--paper); }
+  #secteurs .section-num { color: rgba(255,255,255,0.3); }
+
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .sector-item {
+    background: var(--ink);
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+
+  .sector-item:hover { background: #1a1a1a; }
+
+  .sector-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: white;
+    margin-bottom: 0.4rem;
+  }
+
+  .sector-refs {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  .sector-refs span {
+    color: var(--gold);
+    opacity: 0.8;
+  }
+
+  /* ── PROFIL ── */
+  #profil {
+    background: var(--card-bg);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .profil-left {
+    padding: 7rem 4rem 7rem 6rem;
+    background: var(--card-bg);
+  }
+
+  .profil-right {
+    padding: 7rem 6rem 7rem 4rem;
+    background: #F0EDE6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .profil-text {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-top: 2rem;
+  }
+
+  .profil-text strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .formation-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .formation-item {
+    padding: 1.5rem;
+    border-left: 2px solid var(--gold);
+    background: white;
+  }
+
+  .formation-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+
+  .formation-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+
+  .formation-school {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--accent);
+    text-align: center;
+    padding: 8rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.07);
+    top: -300px; left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    color: white;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 4rem;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 3rem;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .contact-value {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+
+  .contact-value:hover { color: var(--gold); }
+
+  .contact-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.55);
+    font-size: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .availability-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #4CAF50;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    padding: 2rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+  .stagger-4 { transition-delay: 0.4s; }
+  .stagger-5 { transition-delay: 0.5s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    nav { padding: 1.25rem 2rem; }
+    section { padding: 5rem 2rem; }
+    hr.rule { margin: 0 2rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2rem 3rem; }
+    .hero-right { padding: 3rem 2rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .tech-categories { grid-template-columns: 1fr 1fr; }
+    .sectors-grid { grid-template-columns: 1fr 1fr; }
+    #profil { grid-template-columns: 1fr; }
+    .profil-left { padding: 4rem 2rem; }
+    .profil-right { padding: 3rem 2rem; }
+    #contact { padding: 5rem 2rem; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  @media (max-width: 680px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .tech-categories { grid-template-columns: 1fr; }
+    .sectors-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">K. Chaouche</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#competences">Stack</a></li>
+    <li><a href="#secteurs">Secteurs</a></li>
+    <li><a href="#profil">Profil</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Data Scientist Senior</div>
+    <h1 class="hero-name">Keltoum<br><em>Chaouche</em></h1>
+    <p class="hero-title">IA · Machine Learning · Data Science</p>
+    <p class="hero-desc">
+      Docteure en statistiques appliquées, j'accompagne les entreprises de la conception à la mise en production de solutions IA et data, avec <strong>20 ans d'expérience</strong> dans des environnements industriels, académiques et de conseil.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">20</span>
+        <span class="stat-label">ans d'expérience</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">12+</span>
+        <span class="stat-label">secteurs couverts</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">PhD</span>
+        <span class="stat-label">AgroParisTech</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Travaillons ensemble</a>
+      <a href="#services" class="btn-outline">Voir les services</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="domains-grid">
+      <div class="domain-cell">
+        <span class="domain-icon">🤖</span>
+        <span class="domain-label">Intelligence Artificielle & ML</span>
+      </div>
+      <div class="domain-cell">
+        <span class="domain-icon">🔬</span>
+        <span class="domain-label">Data Science & Statistiques</span>
+      </div>
+      <div class="domain-cell">
+        <span class="domain-icon">📊</span>
+        <span class="domain-label">Data Visualisation & BI</span>
+      </div>
+      <div class="domain-cell">
+        <span class="domain-icon">📡</span>
+        <span class="domain-label">IoT & Calcul Scientifique</span>
+      </div>
+      <div class="domain-cell" style="grid-column: 1 / -1;">
+        <span class="domain-icon">🎯</span>
+        <span class="domain-label">Conseil & Excellence Opérationnelle</span>
+      </div>
+    </div>
+    <p class="hero-phd">Doctorat AgroParisTech : Paris, 2001</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header fade-up">
+    <span class="section-num">OFFRE DE SERVICES</span>
+    <h2 class="section-title">Expertises & <strong>Prestations</strong></h2>
+  </div>
+
+  <div class="services-grid">
+    <!-- Service 01 -->
+    <div class="service-card fade-up stagger-1">
+      <span class="service-num">01</span>
+      <!-- Illustration Q-Learning -->
+      <div class="service-illustration">
+        <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <!-- Background grid -->
+          <rect width="320" height="140" fill="url(#gridBg1)"/>
+          <defs>
+            <pattern id="gridBg1" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(26,58,92,0.07)" stroke-width="0.5"/>
+            </pattern>
+            <marker id="arrow1" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="#0A7E8C"/>
+            </marker>
+          </defs>
+          <!-- States (circles) -->
+          <circle cx="48" cy="70" r="18" fill="none" stroke="#1A3A5C" stroke-width="1.5"/>
+          <text x="48" y="75" text-anchor="middle" font-family="monospace" font-size="10" fill="#1A3A5C">S₀</text>
+          <circle cx="136" cy="35" r="18" fill="none" stroke="#1A3A5C" stroke-width="1.5"/>
+          <text x="136" y="40" text-anchor="middle" font-family="monospace" font-size="10" fill="#1A3A5C">S₁</text>
+          <circle cx="136" cy="105" r="18" fill="none" stroke="#1A3A5C" stroke-width="1.5"/>
+          <text x="136" y="110" text-anchor="middle" font-family="monospace" font-size="10" fill="#1A3A5C">S₂</text>
+          <circle cx="224" cy="35" r="18" fill="none" stroke="#0A7E8C" stroke-width="2"/>
+          <text x="224" y="40" text-anchor="middle" font-family="monospace" font-size="10" fill="#0A7E8C">S₃</text>
+          <circle cx="224" cy="105" r="18" fill="none" stroke="#1A3A5C" stroke-width="1.5"/>
+          <text x="224" y="110" text-anchor="middle" font-family="monospace" font-size="10" fill="#1A3A5C">S₄</text>
+          <circle cx="284" cy="70" r="18" fill="#1A3A5C" stroke="none"/>
+          <text x="284" y="75" text-anchor="middle" font-family="monospace" font-size="9" fill="white">Goal</text>
+          <!-- Arrows / transitions -->
+          <line x1="66" y1="60" x2="118" y2="42" stroke="#0A7E8C" stroke-width="1.5" marker-end="url(#arrow1)" opacity="0.8"/>
+          <line x1="66" y1="80" x2="118" y2="98" stroke="#B8860B" stroke-width="1.5" marker-end="url(#arrow1)" opacity="0.6"/>
+          <line x1="154" y1="35" x2="206" y2="35" stroke="#0A7E8C" stroke-width="2" marker-end="url(#arrow1)"/>
+          <line x1="154" y1="105" x2="206" y2="105" stroke="#1A3A5C" stroke-width="1.5" marker-end="url(#arrow1)" opacity="0.5"/>
+          <line x1="242" y1="42" x2="266" y2="60" stroke="#0A7E8C" stroke-width="2" marker-end="url(#arrow1)"/>
+          <line x1="242" y1="98" x2="266" y2="80" stroke="#1A3A5C" stroke-width="1" marker-end="url(#arrow1)" opacity="0.4"/>
+          <!-- Q-value labels -->
+          <text x="92" y="40" font-family="monospace" font-size="8" fill="#0A7E8C">Q=0.9</text>
+          <text x="92" y="102" font-family="monospace" font-size="8" fill="#B8860B">Q=0.3</text>
+          <text x="162" y="28" font-family="monospace" font-size="8" fill="#0A7E8C">Q=1.0</text>
+          <!-- Legend -->
+          <text x="16" y="128" font-family="monospace" font-size="7.5" fill="rgba(26,58,92,0.5)" letter-spacing="0.08em">Q-LEARNING — APPRENTISSAGE PAR RENFORCEMENT</text>
+        </svg>
+      </div>
+      <h3 class="service-title">Intelligence Artificielle & Machine Learning</h3>
+      <p class="service-subtitle">Modélisation prédictive, deep learning, LLMs et algorithmes de décision</p>
+      <ul class="service-features">
+        <li>Modèles prédictifs & classifieurs: Régression, forêts aléatoires, SVM, réseaux de neurones (TensorFlow, PyTorch)</li>
+        <li>Deep Learning & NLP: LLMs (Dolly, ChatGPT), fine-tuning de modèles</li>
+        <li>Apprentissage par renforcement: Q-Learning, MDP pour tarification & optimisation</li>
+        <li>Détection d'anomalies: Signaux capteurs, précurseurs sismiques, IoT</li>
+      </ul>
+      <div class="service-refs">
+        <strong>Réf. :</strong> CMA-CGM (tarification dynamique) · SLM Impact Finance (LLMs) · Géoscitech (sismique) · Traxens (IoT)
+      </div>
+    </div>
+
+    <!-- Service 02 -->
+    <div class="service-card fade-up stagger-2">
+      <span class="service-num">02</span>
+      <!-- Illustration Séries temporelles / Risque financier -->
+      <div class="service-illustration">
+        <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="tsGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0A7E8C" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#0A7E8C" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="riskGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#B8860B" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#B8860B" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="140" fill="rgba(247,244,238,0.3)"/>
+          <!-- Axes -->
+          <line x1="30" y1="110" x2="300" y2="110" stroke="rgba(13,13,13,0.15)" stroke-width="1"/>
+          <line x1="30" y1="20" x2="30" y2="110" stroke="rgba(13,13,13,0.15)" stroke-width="1"/>
+          <!-- Grid lines horizontal -->
+          <line x1="30" y1="80" x2="300" y2="80" stroke="rgba(13,13,13,0.05)" stroke-width="0.5" stroke-dasharray="4,4"/>
+          <line x1="30" y1="50" x2="300" y2="50" stroke="rgba(13,13,13,0.05)" stroke-width="0.5" stroke-dasharray="4,4"/>
+          <!-- Confidence band (GARCH volatility) -->
+          <path d="M30,72 C55,68 70,55 90,58 C110,61 125,45 145,40 C165,35 180,52 200,55 C220,58 240,42 260,38 C280,34 295,45 300,48 L300,90 C295,87 280,78 260,82 C240,86 220,98 200,95 C180,92 165,105 145,100 C125,95 110,108 90,105 C70,102 55,95 30,98 Z" fill="url(#riskGrad)"/>
+          <!-- Main time series line -->
+          <path d="M30,85 C55,80 70,62 90,65 C110,68 125,50 145,44 C165,38 180,58 200,62 C220,66 240,48 260,42 C280,36 295,50 300,54" fill="none" stroke="#1A3A5C" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Forecast dotted -->
+          <path d="M260,42 C270,36 285,38 300,35" fill="none" stroke="#0A7E8C" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Anomaly point -->
+          <circle cx="145" cy="44" r="4" fill="none" stroke="#B8860B" stroke-width="1.5"/>
+          <circle cx="145" cy="44" r="1.5" fill="#B8860B"/>
+          <!-- Forecast shading -->
+          <path d="M260,42 C270,36 285,38 300,35 L300,55 C285,58 270,56 260,58 Z" fill="rgba(10,126,140,0.08)"/>
+          <!-- Y axis labels -->
+          <text x="22" y="83" text-anchor="end" font-family="monospace" font-size="7" fill="rgba(13,13,13,0.4)">0</text>
+          <text x="22" y="53" text-anchor="end" font-family="monospace" font-size="7" fill="rgba(13,13,13,0.4)">+σ</text>
+          <!-- Labels -->
+          <text x="35" y="30" font-family="monospace" font-size="7.5" fill="#1A3A5C" font-weight="500">GARCH Volatility</text>
+          <text x="200" y="30" font-family="monospace" font-size="7.5" fill="#0A7E8C">— Forecast</text>
+          <text x="35" y="128" font-family="monospace" font-size="7.5" fill="rgba(26,58,92,0.5)" letter-spacing="0.08em">SÉRIES TEMPORELLES — RISQUE FINANCIER</text>
+        </svg>
+      </div>
+      <h3 class="service-title">Data Science & Analyse Statistique</h3>
+      <p class="service-subtitle">Fouille de données, modélisation stochastique et inférence avancée</p>
+      <ul class="service-features">
+        <li>Data Mining & Segmentation: k-means, DBSCAN, profilage comportemental</li>
+        <li>Séries temporelles & prévisions: GARCH, Monte Carlo, modèles hydrologiques SAFRAN</li>
+        <li>Modèles de risque financier: MDP, GARCH, quantification des ODDs ESG</li>
+        <li>Gouvernance intégrée, RGPD, nettoyage et qualification des données, anonymisation/pseudonymisation</li>
+      </ul>
+      <div class="service-refs">
+        <strong>Réf. :</strong> CNRS Hydrosciences · IeSS Hyères · Orange (capacity planning) · SLM Finance
+      </div>
+    </div>
+
+    <!-- Service 03 -->
+    <div class="service-card fade-up stagger-3">
+      <span class="service-num">03</span>
+      <!-- Illustration DataViz / BI Dashboard -->
+      <div class="service-illustration">
+        <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="bar1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1A3A5C"/>
+              <stop offset="100%" stop-color="#1A3A5C" stop-opacity="0.6"/>
+            </linearGradient>
+            <linearGradient id="bar2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0A7E8C"/>
+              <stop offset="100%" stop-color="#0A7E8C" stop-opacity="0.6"/>
+            </linearGradient>
+            <linearGradient id="bar3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#B8860B"/>
+              <stop offset="100%" stop-color="#B8860B" stop-opacity="0.6"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="140" fill="rgba(247,244,238,0.2)"/>
+          <!-- Bar chart left -->
+          <rect x="20" y="95" width="18" height="20" rx="1" fill="url(#bar1)" opacity="0.7"/>
+          <rect x="42" y="75" width="18" height="40" rx="1" fill="url(#bar1)" opacity="0.85"/>
+          <rect x="64" y="55" width="18" height="60" rx="1" fill="url(#bar1)"/>
+          <rect x="86" y="68" width="18" height="47" rx="1" fill="url(#bar1)" opacity="0.9"/>
+          <rect x="108" y="45" width="18" height="70" rx="1" fill="url(#bar2)"/>
+          <line x1="15" y1="115" x2="135" y2="115" stroke="rgba(13,13,13,0.15)" stroke-width="1"/>
+          <!-- KPI cards top right -->
+          <rect x="150" y="18" width="70" height="34" rx="3" fill="white" stroke="rgba(26,58,92,0.1)" stroke-width="1"/>
+          <text x="185" y="32" text-anchor="middle" font-family="monospace" font-size="14" fill="#1A3A5C" font-weight="bold">94%</text>
+          <text x="185" y="44" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(13,13,13,0.4)">ACCURACY</text>
+          <rect x="232" y="18" width="70" height="34" rx="3" fill="white" stroke="rgba(10,126,140,0.2)" stroke-width="1"/>
+          <text x="267" y="32" text-anchor="middle" font-family="monospace" font-size="14" fill="#0A7E8C" font-weight="bold">↑12k</text>
+          <text x="267" y="44" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(13,13,13,0.4)">EVENTS/DAY</text>
+          <!-- Donut chart bottom right -->
+          <circle cx="205" cy="88" r="28" fill="none" stroke="#1A3A5C" stroke-width="10" stroke-dasharray="62 114" stroke-dashoffset="28"/>
+          <circle cx="205" cy="88" r="28" fill="none" stroke="#0A7E8C" stroke-width="10" stroke-dasharray="40 136" stroke-dashoffset="-34"/>
+          <circle cx="205" cy="88" r="28" fill="none" stroke="#B8860B" stroke-width="10" stroke-dasharray="12 164" stroke-dashoffset="-74"/>
+          <text x="205" y="92" text-anchor="middle" font-family="monospace" font-size="9" fill="#1A3A5C" font-weight="bold">KPI</text>
+          <!-- Sparkline bottom right -->
+          <path d="M240,115 L252,108 L264,112 L276,100 L288,104 L300,92" fill="none" stroke="#0A7E8C" stroke-width="1.5"/>
+          <circle cx="300" cy="92" r="2.5" fill="#0A7E8C"/>
+          <line x1="240" y1="118" x2="300" y2="118" stroke="rgba(13,13,13,0.1)" stroke-width="0.5"/>
+          <!-- Label -->
+          <text x="20" y="130" font-family="monospace" font-size="7.5" fill="rgba(26,58,92,0.5)" letter-spacing="0.08em">DATA VISUALISATION & BUSINESS INTELLIGENCE</text>
+        </svg>
+      </div>
+      <h3 class="service-title">Data Visualisation & Business Intelligence</h3>
+      <p class="service-subtitle">Tableaux de bord interactifs, reporting décisionnel et UX design</p>
+      <ul class="service-features">
+        <li>Tableaux de bord exécutifs: PowerBI, Tableau, QlikView, KPI temps réel</li>
+        <li>Clustering pour l'UX Design: Segmentation comportementale pour interfaces</li>
+        <li>Outils de monitoring: Intranet de mesure de performance</li>
+        <li>Reporting automatisé: Pipelines de données, synthèse multi-sources</li>
+      </ul>
+      <div class="service-refs">
+        <strong>Réf. :</strong> CMA-CGM (DataViz & UX) · Orange · IeSS
+      </div>
+    </div>
+
+    <!-- Service 04 -->
+    <div class="service-card fade-up stagger-1">
+      <span class="service-num">04</span>
+      <!-- Illustration IoT - Réseau de capteurs -->
+      <div class="service-illustration">
+        <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#0A7E8C" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#0A7E8C" stop-opacity="0"/>
+            </radialGradient>
+            <marker id="iotArrow" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
+              <circle cx="2.5" cy="2.5" r="1.5" fill="#0A7E8C" opacity="0.6"/>
+            </marker>
+          </defs>
+          <rect width="320" height="140" fill="rgba(247,244,238,0.2)"/>
+          <!-- Central hub -->
+          <circle cx="160" cy="70" r="22" fill="url(#nodeGlow)"/>
+          <circle cx="160" cy="70" r="14" fill="#1A3A5C"/>
+          <text x="160" y="74" text-anchor="middle" font-family="monospace" font-size="8" fill="white">HUB</text>
+          <!-- Connection lines -->
+          <line x1="146" y1="60" x2="72" y2="35" stroke="#0A7E8C" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+          <line x1="146" y1="75" x2="55" y2="80" stroke="#0A7E8C" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+          <line x1="150" y1="83" x2="85" y2="118" stroke="#0A7E8C" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+          <line x1="174" y1="60" x2="248" y2="28" stroke="#0A7E8C" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+          <line x1="174" y1="70" x2="265" y2="70" stroke="#0A7E8C" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.8"/>
+          <line x1="174" y1="80" x2="248" y2="112" stroke="#0A7E8C" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+          <line x1="160" y1="56" x2="160" y2="22" stroke="#B8860B" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+          <!-- Sensor nodes -->
+          <circle cx="72" cy="35" r="9" fill="white" stroke="#1A3A5C" stroke-width="1.5"/>
+          <text x="72" y="39" text-anchor="middle" font-family="monospace" font-size="7" fill="#1A3A5C">GPS</text>
+          <circle cx="55" cy="80" r="9" fill="white" stroke="#1A3A5C" stroke-width="1.5"/>
+          <text x="55" y="84" text-anchor="middle" font-family="monospace" font-size="6" fill="#1A3A5C">GSM</text>
+          <circle cx="85" cy="118" r="9" fill="white" stroke="#1A3A5C" stroke-width="1.5"/>
+          <text x="85" y="122" text-anchor="middle" font-family="monospace" font-size="5.5" fill="#1A3A5C">RFID</text>
+          <circle cx="248" cy="28" r="9" fill="white" stroke="#0A7E8C" stroke-width="1.5"/>
+          <text x="248" y="32" text-anchor="middle" font-family="monospace" font-size="5.5" fill="#0A7E8C">ZigB.</text>
+          <circle cx="265" cy="70" r="9" fill="white" stroke="#0A7E8C" stroke-width="1.5"/>
+          <text x="265" y="74" text-anchor="middle" font-family="monospace" font-size="5.5" fill="#0A7E8C">NFC</text>
+          <circle cx="248" cy="112" r="9" fill="white" stroke="#0A7E8C" stroke-width="1.5"/>
+          <text x="248" y="116" text-anchor="middle" font-family="monospace" font-size="5.5" fill="#0A7E8C">BLE</text>
+          <!-- Cloud/gateway top -->
+          <rect x="142" y="12" width="36" height="18" rx="4" fill="#B8860B" opacity="0.85"/>
+          <text x="160" y="25" text-anchor="middle" font-family="monospace" font-size="7" fill="white">CLOUD</text>
+          <!-- Signal waves around hub -->
+          <circle cx="160" cy="70" r="28" fill="none" stroke="#0A7E8C" stroke-width="0.5" opacity="0.3"/>
+          <circle cx="160" cy="70" r="38" fill="none" stroke="#0A7E8C" stroke-width="0.5" opacity="0.15"/>
+          <!-- Data packet animation indicator -->
+          <circle cx="110" cy="52" r="2.5" fill="#0A7E8C" opacity="0.8"/>
+          <circle cx="220" cy="52" r="2.5" fill="#0A7E8C" opacity="0.8"/>
+          <!-- Label -->
+          <text x="20" y="134" font-family="monospace" font-size="7.5" fill="rgba(26,58,92,0.5)" letter-spacing="0.08em">IoT — RÉSEAU DE CAPTEURS EMBARQUÉS</text>
+        </svg>
+      </div>
+      <h3 class="service-title">IoT, Données Capteurs & Calcul Scientifique</h3>
+      <p class="service-subtitle">Signaux embarqués, fusion de données et ingénierie industrielle</p>
+      <ul class="service-features">
+        <li>Tracking & données embarquées: GPS, GSM, capteurs (Cassandra, firmware)</li>
+        <li>Optimisation industrielle: Consommation navire, classification, Hadoop</li>
+        <li>I-Maintenance & fusion de données: Services de maintenance intelligente</li>
+        <li>CEM & signaux sans licence: RFID, Zigbee, Bluetooth, NFC, Wifi (ETSI/CISPR)</li>
+      </ul>
+      <div class="service-refs">
+        <strong>Réf. :</strong> Traxens (containers IoT) · DCNS R&D · Orange R&D · CMA-CGM (Jules Verne)
+      </div>
+    </div>
+
+    <!-- Service 05 -->
+    <div class="service-card fade-up stagger-2" style="grid-column: span 2;">
+      <span class="service-num">05</span>
+      <!-- Illustration Excellence Opérationnelle / IA -->
+      <div class="service-illustration" style="height: 120px;">
+        <svg viewBox="0 0 620 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="perfGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#1A3A5C" stop-opacity="0.08"/>
+              <stop offset="100%" stop-color="#1A3A5C" stop-opacity="0.25"/>
+            </linearGradient>
+            <marker id="procArrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L7,3.5 z" fill="#0A7E8C" opacity="0.8"/>
+            </marker>
+          </defs>
+          <rect width="620" height="120" fill="rgba(247,244,238,0.2)"/>
+          <!-- Process pipeline -->
+          <!-- Step boxes -->
+          <rect x="18" y="42" width="80" height="36" rx="3" fill="white" stroke="#1A3A5C" stroke-width="1.2"/>
+          <text x="58" y="57" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#1A3A5C" font-weight="bold">DONNÉES</text>
+          <text x="58" y="69" text-anchor="middle" font-family="monospace" font-size="6.5" fill="rgba(13,13,13,0.5)">Collecte & Qualif.</text>
+          <line x1="98" y1="60" x2="128" y2="60" stroke="#0A7E8C" stroke-width="1.5" marker-end="url(#procArrow)"/>
+          <rect x="130" y="42" width="80" height="36" rx="3" fill="white" stroke="#1A3A5C" stroke-width="1.2"/>
+          <text x="170" y="57" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#1A3A5C" font-weight="bold">ANALYSE</text>
+          <text x="170" y="69" text-anchor="middle" font-family="monospace" font-size="6.5" fill="rgba(13,13,13,0.5)">ML & Statistiques</text>
+          <line x1="210" y1="60" x2="240" y2="60" stroke="#0A7E8C" stroke-width="1.5" marker-end="url(#procArrow)"/>
+          <rect x="242" y="42" width="80" height="36" rx="3" fill="#1A3A5C"/>
+          <text x="282" y="57" text-anchor="middle" font-family="monospace" font-size="7.5" fill="white" font-weight="bold">IA & DÉCISION</text>
+          <text x="282" y="69" text-anchor="middle" font-family="monospace" font-size="6.5" fill="rgba(255,255,255,0.6)">Optimisation</text>
+          <line x1="322" y1="60" x2="352" y2="60" stroke="#0A7E8C" stroke-width="1.5" marker-end="url(#procArrow)"/>
+          <rect x="354" y="42" width="80" height="36" rx="3" fill="white" stroke="#0A7E8C" stroke-width="1.5"/>
+          <text x="394" y="57" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#0A7E8C" font-weight="bold">DASHBOARD</text>
+          <text x="394" y="69" text-anchor="middle" font-family="monospace" font-size="6.5" fill="rgba(13,13,13,0.5)">KPIs temps réel</text>
+          <line x1="434" y1="60" x2="464" y2="60" stroke="#0A7E8C" stroke-width="1.5" marker-end="url(#procArrow)"/>
+          <rect x="466" y="42" width="80" height="36" rx="3" fill="white" stroke="#B8860B" stroke-width="1.5"/>
+          <text x="506" y="57" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#B8860B" font-weight="bold">IMPACT</text>
+          <text x="506" y="69" text-anchor="middle" font-family="monospace" font-size="6.5" fill="rgba(13,13,13,0.5)">Excellence Opérat.</text>
+          <!-- Performance curve above -->
+          <path d="M18,32 C80,30 130,22 210,18 C290,14 320,12 400,10 C460,8 520,9 600,7" fill="none" stroke="#0A7E8C" stroke-width="1.5" opacity="0.5" stroke-dasharray="4,2"/>
+          <path d="M18,32 C80,30 130,22 210,18 C290,14 320,12 400,10 C460,8 520,9 600,7 L600,35 L18,35Z" fill="url(#perfGrad)" opacity="0.4"/>
+          <text x="580" y="12" text-anchor="end" font-family="monospace" font-size="7" fill="#0A7E8C">Performance ↑</text>
+          <!-- Label -->
+          <text x="18" y="108" font-family="monospace" font-size="7.5" fill="rgba(26,58,92,0.5)" letter-spacing="0.08em">PIPELINE IA — EXCELLENCE OPÉRATIONNELLE</text>
+          <!-- Ref dots -->
+          <circle cx="282" cy="42" r="3" fill="#0A7E8C"/>
+          <circle cx="506" cy="42" r="3" fill="#B8860B"/>
+        </svg>
+      </div>
+      <h3 class="service-title">Conseil & Excellence Opérationnelle</h3>
+      <p class="service-subtitle">Accompagnement stratégique, digitalisation et pilotage de la transformation data</p>
+      <ul class="service-features" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 2rem;">
+        <li>Stratégie Excellence Opérationnelle: Déploiement digital en production (Coca-Cola)</li>
+        <li>Gestion de projets data complexes: Management d'experts, cahier des charges</li>
+        <li>Conception d'APIs métier: APIs risque financier, services de calcul scientifique</li>
+        <li>Formation & transfert: Matlab, statistiques, séries temporelles (UPMC, Mines ParisTech)</li>
+      </ul>
+      <div class="service-refs">
+        <strong>Réf. :</strong> Coca-Cola Signes (transformation digitale) · Orange · SLM Impact Finance · UPMC / Mines ParisTech / AgroParisTech
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- COMPÉTENCES TECHNIQUES -->
+<section id="competences">
+  <div class="section-header fade-up">
+    <span class="section-num">STACK TECHNIQUE</span>
+    <h2 class="section-title">Compétences <strong>Technologiques</strong></h2>
+  </div>
+
+  <div class="tech-categories">
+    <div class="tech-category fade-up stagger-1">
+      <div class="tech-cat-title">IA & Machine Learning</div>
+      <div class="tech-tags">
+        <span class="tech-tag highlight">TensorFlow</span>
+        <span class="tech-tag highlight">PyTorch</span>
+        <span class="tech-tag highlight">Scikit-Learn</span>
+        <span class="tech-tag">LLMs (Dolly, GPT)</span>
+        <span class="tech-tag">Deep Learning</span>
+        <span class="tech-tag">Q-Learning</span>
+        <span class="tech-tag">MDP</span>
+        <span class="tech-tag">NLP</span>
+      </div>
+    </div>
+
+    <div class="tech-category fade-up stagger-2">
+      <div class="tech-cat-title">Data & Statistiques</div>
+      <div class="tech-tags">
+        <span class="tech-tag highlight">Python</span>
+        <span class="tech-tag highlight">R / S+</span>
+        <span class="tech-tag">SAS</span>
+        <span class="tech-tag">Matlab</span>
+        <span class="tech-tag">GARCH</span>
+        <span class="tech-tag">Monte Carlo</span>
+        <span class="tech-tag">SAFRAN</span>
+        <span class="tech-tag">Cassandra</span>
+        <span class="tech-tag">Hadoop</span>
+      </div>
+    </div>
+
+    <div class="tech-category fade-up stagger-3">
+      <div class="tech-cat-title">Visualisation & BI</div>
+      <div class="tech-tags">
+        <span class="tech-tag highlight">PowerBI</span>
+        <span class="tech-tag highlight">Tableau</span>
+        <span class="tech-tag">QlikView</span>
+        <span class="tech-tag">Matplotlib</span>
+        <span class="tech-tag">Python / Dash</span>
+      </div>
+    </div>
+
+    <div class="tech-category fade-up stagger-4">
+      <div class="tech-cat-title">Langages & Systèmes</div>
+      <div class="tech-tags">
+        <span class="tech-tag highlight">Python</span>
+        <span class="tech-tag highlight">SQL</span>
+        <span class="tech-tag">C / C++</span>
+        <span class="tech-tag">SIG</span>
+        <span class="tech-tag">Fortran</span>
+        <span class="tech-tag">RFID / Zigbee</span>
+        <span class="tech-tag">NFC / Wifi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- SECTEURS -->
+<section id="secteurs">
+  <div class="section-header fade-up">
+    <span class="section-num">RÉFÉRENCES</span>
+    <h2 class="section-title">Secteurs <strong>d'Intervention</strong></h2>
+  </div>
+
+  <div class="sectors-grid">
+    <div class="sector-item fade-up stagger-1">
+      <div class="sector-name">Transport Maritime</div>
+      <div class="sector-refs"><span>CMA-CGM</span> · <span>Traxens</span></div>
+    </div>
+    <div class="sector-item fade-up stagger-2">
+      <div class="sector-name">Finance & ESG</div>
+      <div class="sector-refs"><span>SLM Impact Finance</span></div>
+    </div>
+    <div class="sector-item fade-up stagger-3">
+      <div class="sector-name">Santé & Médico-social</div>
+      <div class="sector-refs"><span>IeSS Hyères</span></div>
+    </div>
+    <div class="sector-item fade-up stagger-1">
+      <div class="sector-name">Industrie & Défense</div>
+      <div class="sector-refs"><span>DCNS R&D</span> · <span>Coca-Cola Signes</span></div>
+    </div>
+    <div class="sector-item fade-up stagger-2">
+      <div class="sector-name">Télécommunications</div>
+      <div class="sector-refs"><span>Orange</span> · <span>Orange R&D</span></div>
+    </div>
+    <div class="sector-item fade-up stagger-3">
+      <div class="sector-name">Recherche & Académique</div>
+      <div class="sector-refs"><span>CNRS</span> · <span>INRA</span> · <span>UPMC</span> · <span>Mines ParisTech</span> · <span>AgroParisTech</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFIL -->
+<section id="profil" style="padding: 0; display: grid; grid-template-columns: 1fr 1fr;">
+  <div class="profil-left">
+    <div class="section-header fade-up" style="margin-bottom: 1.5rem;">
+      <span class="section-num">PROFIL</span>
+      <h2 class="section-title">Expert<strong>ise</strong></h2>
+    </div>
+    <p class="profil-text fade-up">
+      Data Scientist Senior avec <strong>20 ans d'expérience</strong> en environnement industriel, recherche et conseil. Docteure en statistiques appliquées (AgroParisTech, Paris), j'interviens de la <strong>conception à la mise en production</strong> de solutions IA et data, dans des secteurs variés : transport maritime, finance, santé, énergie, industrie et télécommunications.
+    </p>
+    <p class="profil-text fade-up" style="margin-top: 1rem;">
+      Disponible pour <strong>missions de conseil, expertise et projets data science</strong> en France entière, depuis Marseille.
+    </p>
+    <div style="margin-top: 2rem;" class="fade-up">
+      <div class="tech-tag" style="display:inline-block; margin-top: 0.5rem;">TOEIC 890/990</div>
+      <div class="tech-tag" style="display:inline-block; margin-top: 0.5rem; margin-left: 0.5rem;">Disponible France entière</div>
+    </div>
+  </div>
+
+  <div class="profil-right">
+    <div class="section-header fade-up" style="margin-bottom: 1.5rem;">
+      <span class="section-num">FORMATION</span>
+      <h2 class="section-title" style="color: var(--ink);">Parcours <strong>Académique</strong></h2>
+    </div>
+    <div class="formation-items">
+      <div class="formation-item fade-up stagger-1">
+        <div class="formation-year">2001</div>
+        <div class="formation-degree">Doctorat en Statistiques Appliquées</div>
+        <div class="formation-school">AgroParisTech : Paris</div>
+      </div>
+      <div class="formation-item fade-up stagger-2">
+        <div class="formation-year">1994</div>
+        <div class="formation-degree">DEA Probabilités & Statistique</div>
+        <div class="formation-school">Université Paris 11</div>
+      </div>
+      <div class="formation-item fade-up stagger-3">
+        <div class="formation-year">Certification 2024</div>
+        <div class="formation-degree">Python & Machine Learning</div>
+        <div class="formation-school">Le Wagon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="contact-title fade-up">Travaillons ensemble</h2>
+  <p class="contact-subtitle fade-up">Disponible pour missions de conseil, expertise, et projets data science</p>
+
+  <div class="contact-grid fade-up">
+    <div class="contact-item">
+      <span class="contact-label">Email</span>
+      <a href="mailto:keltoum.chaouche@gmail.com" class="contact-value">keltoum.chaouche@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Téléphone</span>
+      <a href="tel:+33651493111" class="contact-value">+33 6 51 49 31 11</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Localisation</span>
+      <span class="contact-value">Marseille (13009)</span>
+    </div>
+  </div>
+
+  <div class="contact-availability fade-up">
+    <span class="availability-dot"></span>
+    Disponible pour de nouvelles missions : France entière
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Keltoum Chaouche — Data Scientist Senior</span>
+  <span class="footer-copy">IA · Machine Learning · Data Visualisation · IoT · Finance Quantitative · Santé · Marseille</span>
+</footer>
+
+<script>
+  // Scroll-triggered animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 100;
+      if (window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+
+  // Smooth hero entrance
+  document.querySelectorAll('.hero-left .fade-up, .hero-left h1, .hero-left .hero-eyebrow, .hero-left .hero-title, .hero-left .hero-desc, .hero-left .hero-stats, .hero-left .hero-cta').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    setTimeout(() => {
+      el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 200 + i * 120);
+  });
+</script>
+</body>
+</html>
